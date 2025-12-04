@@ -1,0 +1,239 @@
+/* Global Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f0f2f5;
+}
+
+/* Header */
+.navbar-brand {
+    font-weight: 600;
+}
+
+.search-bar .form-control {
+    border-radius: 20px;
+    background-color: #e9ebee;
+    border: none;
+}
+
+.nav-icons .nav-link {
+    color: #606770;
+    font-size: 1.4rem;
+}
+
+.nav-icon-btn {
+    background-color: #e4e6eb;
+    color: #050505;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    margin-left: 8px;
+    transition: background-color .2s;
+}
+
+.nav-icon-btn:hover {
+    background-color: #d8dbdf;
+}
+
+.nav-icon-btn .fas {
+    font-size: 1.1rem;
+}
+
+/* Sidebar */
+.sidebar {
+    background-color: #ffffff;
+    border-right: 1px solid #dee2e6;
+}
+
+.sidebar-heading {
+    font-size: .75rem;
+    text-transform: uppercase;
+}
+
+.sidebar .nav-link {
+    font-weight: 500;
+    color: #333;
+}
+
+.sidebar .nav-link .fas {
+    margin-right: 10px;
+    color: #606770;
+}
+
+.sidebar .nav-link.active,
+.sidebar .nav-link:hover {
+    color: #0d6efd;
+}
+
+.sidebar .nav-link.active .fas,
+.sidebar .nav-link:hover .fas {
+    color: #0d6efd;
+}
+
+/* Main Content */
+main {
+    padding-top: 1rem;
+}
+
+/* Product Card for Grid View */
+.product-card-grid {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    transition: box-shadow .3s ease, transform .3s ease;
+}
+
+.product-card-grid:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.img-container-square {
+    position: relative;
+    width: 100%;
+    padding-top: 100%; /* 1:1 Aspect Ratio */
+    overflow: hidden;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.img-container-square .card-img-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-card-grid .card-body {
+    padding: 1rem;
+}
+
+.product-card-grid .card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.product-card-grid .card-text {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-bottom: 1rem;
+}
+
+.product-card-grid .price {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0d6efd;
+    margin-bottom: 1rem;
+}
+
+.product-card-grid .btn-primary {
+    width: 100%;
+}
+
+.btn-plus {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.btn-buy-now {
+    background-color: transparent;
+    border: 1px solid #0d6efd;
+    color: #0d6efd;
+    padding: 0.375rem 0.75rem;
+}
+
+.btn-buy-now:hover {
+    background-color: #0d6efd;
+    color: #ffffff;
+}
+
+/* Footer */
+.footer-redesign {
+    background-color: #ffffff;
+    padding: 2rem 0;
+    border-top: 1px solid #dee2e6;
+    font-size: 0.9rem;
+}
+
+/* Profile Page */
+.profile-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.profile-picture {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1rem;
+}
+
+.profile-header h2 {
+    margin-bottom: 0.5rem;
+}
+
+.profile-header p {
+    color: #6c757d;
+}
+
+/* Square Image Wrapper for Cart */
+.square-image-wrapper {
+    position: relative;
+    width: 80px; /* Fixed width for the container */
+    height: 80px; /* Fixed height for the container */
+    overflow: hidden;
+    border-radius: 8px; /* Optional: rounded corners */
+    display: flex; /* Use flexbox for centering */
+    align-items: center;
+    justify-content: center;
+}
+
+.square-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Responsive Sidebar for Mobile */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1040; /* Below sidebar, above content */
+    display: none; /* Hidden by default */
+}
+
+@media (max-width: 767.98px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: -280px; /* Hidden off-screen */
+        width: 280px;
+        height: 100vh;
+        z-index: 1050; /* Above overlay */
+        transition: left 0.3s ease-in-out;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    .sidebar.show {
+        left: 0; /* Slides in */
+    }
+
+    .sidebar-overlay.show {
+        display: block; /* Show overlay */
+    }
+}
